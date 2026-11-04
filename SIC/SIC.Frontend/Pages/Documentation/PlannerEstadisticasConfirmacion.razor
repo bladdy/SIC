@@ -1,9 +1,16 @@
-@page "/documentation/planner-estadisticas-confirmacion"
+﻿@page "/documentation/planner-estadisticas-confirmacion"
+@using SIC.Frontend.Models
+@using SIC.Frontend.Services
 @layout DocumentationLayout
+@inject DocumentationState DocumentationState
 
 <PageTitle>ESTADÍSTICAS DE CONFIRMACIÓN</PageTitle>
 
 <div class="welcome-page">
+
+    <h1 id="planner-estadisticas-confirmacion">
+        📋 ESTADÍSTICAS DE CONFIRMACIÓN
+    </h1> 
 
     <div class="alert-callout">
 
@@ -100,7 +107,7 @@
                 <li>🟢 <strong>Verde:</strong> muestra los <strong>adultos, jóvenes y niños que ASISTIRÁN</strong> al evento.</li>
                 <li>🔴 <strong>Rojo:</strong> muestra los <strong>adultos, jóvenes y niños que NO ASISTIRÁN</strong> al evento.</li>
                 <li>🟡 <strong>Amarillo:</strong> muestra los <strong>adultos, jóvenes y niños que están PENDIENTES</strong> de confirmar su asistencia.</li>
-                <li>⚪ <strong>Blanco – Invitaciones sin confirmar:</strong> muestra las invitaciones a las que <strong>todavía no se les ha registrado una respuesta</strong>, por lo que representan a los invitados a quienes puedes dar seguimiento para solicitar su confirmación.</li>
+                <li>âšª <strong>Blanco â€“ Invitaciones sin confirmar:</strong> muestra las invitaciones a las que <strong>todavía no se les ha registrado una respuesta</strong>, por lo que representan a los invitados a quienes puedes dar seguimiento para solicitar su confirmación.</li>
             </ul>
         </div>
     </div>
@@ -128,6 +135,43 @@
 
     </div>
 </div>
+@code {
+    protected override void OnInitialized()
+    {
+        DocumentationState.Set(new DocumentationContext
+        {
+            Breadcrumbs =
+            [
+                new() { Text = "Panel de Bienvenida", Url = "/documentation/welcome" },
+                new() { Text = "Configurar WhatsApp Business", Url = "/documentation/planner-configuracion-whtasapp" },
+                new() { Text = "Generar Plantillas Sugeridas", Url = "/documentation/generar-plantillas-sugeridas" },
+                new() { Text = "Crear Evento", Url = "/documentation/crear-evento" },
+                new() { Text = "Formulario de Invitación Invboxv", Url = "/documentation/planner-formulario-invitacion" },
+                new() { Text = "Visualizar Invitación Digital", Url = "/documentation/visualizar-invitacion-digital" },
+                new() { Text = "Subir Lista de Invitados en Excel", Url = "/documentation/subir-lista-invitados-excel" },
+                new() { Text = "Agregar Invitado Manual", Url = "/documentation/planner-agregar-invitado-manual" },
+                new() { Text = "Número de Estados Unidos", Url = "/documentation/planner-numero-estados-unidos" },
+                new() { Text = "Enviar Invitaciones Masivas", Url = "/documentation/planner-enviar-invitaciones-masivas" },
+                new() { Text = "Confirmación del Invitado", Url = "/documentation/planner-confirmacion-del-invitado" },
+                new() { Text = "Estadísticas de Confirmación", Url = "/documentation/planner-estadisticas-confirmacion" }
+            ],
+            TocItems =
+            [
+                new() { Text = "ESTADÍSTICAS DE CONFIRMACIÓN", Anchor = "#whatsapp-chat" }
+            ],
+            PreviousPage = new()
+            {
+                Text = "Confirmación del Invitado",
+                Url = "/documentation/planner-confirmacion-del-invitado"
+            },
+            NextPage = new()
+            {
+                Text = "Invitaciones Error al Enviar",
+                    Url = "/documentation/planner-invitaciones-error-al-enviar"
+            }
+        });
+    }
+}
 
 <style>
     .welcome-page {
@@ -325,3 +369,4 @@
         }
     }
 </style>
+

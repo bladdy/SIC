@@ -1,9 +1,16 @@
 ﻿@page "/documentation/subir-lista-invitados-excel"
+@using SIC.Frontend.Models
+@using SIC.Frontend.Services
 @layout DocumentationLayout
+@inject DocumentationState DocumentationState
 
 <PageTitle>SUBIR LISTA DE INVITADOS EN EXCEL</PageTitle>
 
 <div class="welcome-page">
+
+    <h1 id="subir-lista-invitados-excel">
+        📋 SUBIR LISTA DE INVITADOS EN EXCEL
+    </h1> 
 
     <div class="alert-callout">
 
@@ -404,6 +411,38 @@
 
     </div>
 </div>
+@code {
+    protected override void OnInitialized()
+    {
+        DocumentationState.Set(new DocumentationContext
+        {
+            Breadcrumbs =
+            [
+                new() { Text = "Panel de Bienvenida", Url = "/documentation/welcome" },
+                new() { Text = "Configurar WhatsApp Business", Url = "/documentation/planner-configuracion-whtasapp" },
+                new() { Text = "Generar Plantillas Sugeridas", Url = "/documentation/generar-plantillas-sugeridas" },
+                new() { Text = "Crear Evento", Url = "/documentation/crear-evento" },
+                new() { Text = "Formulario de Invitación Invboxv", Url = "/documentation/planner-formulario-invitacion" },
+                new() { Text = "Visualizar Invitación Digital", Url = "/documentation/visualizar-invitacion-digital" },
+                new() { Text = "Subir Lista de Invitados en Excel", Url = "/documentation/subir-lista-invitados-excel" }
+            ],
+            TocItems =
+            [
+                new() { Text = "SUBIR LISTA DE INVITADOS EN EXCEL", Anchor = "#whatsapp-chat" }
+            ],
+            PreviousPage = new()
+            {
+                Text = "Visualizar Invitación Digital",
+                Url = "/documentation/visualizar-invitacion-digital"
+            },
+            NextPage = new()
+            {
+                Text = "Agregar Invitado Manual",
+                Url = "/documentation/planner-agregar-invitado-manual"
+            }
+        });
+    }
+}
 
 <style>
     .welcome-page {
@@ -601,3 +640,4 @@
         }
     }
 </style>
+

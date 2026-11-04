@@ -1,9 +1,16 @@
 ﻿@page "/documentation/planner-formulario-invitacion"
+@using SIC.Frontend.Models
+@using SIC.Frontend.Services
 @layout DocumentationLayout
+@inject DocumentationState DocumentationState
 
 <PageTitle>FORMULARIO DE INVITACIÓN INVBOXV</PageTitle>
 
 <div class="welcome-page">
+
+    <h1 id="planner-formulario-invitacion">
+        📋 FORMULARIO DE INVITACIÓN INVBOXV
+    </h1> 
 
     <div class="alert-callout">
 
@@ -220,6 +227,36 @@
 
     </div>
 </div>
+@code {
+    protected override void OnInitialized()
+    {
+        DocumentationState.Set(new DocumentationContext
+        {
+            Breadcrumbs =
+            [
+                new() { Text = "Panel de Bienvenida", Url = "/documentation/welcome" },
+                new() { Text = "Configurar WhatsApp Business", Url = "/documentation/planner-configuracion-whtasapp" },
+                new() { Text = "Generar Plantillas Sugeridas", Url = "/documentation/generar-plantillas-sugeridas" },
+                new() { Text = "Crear Evento", Url = "/documentation/crear-evento" },
+                new() { Text = "Formulario de Invitación Invboxv", Url = "/documentation/planner-formulario-invitacion" }
+            ],
+            TocItems =
+            [
+                new() { Text = "FORMULARIO DE INVITACIÓN INVBOXV", Anchor = "#whatsapp-chat" }
+            ],
+            PreviousPage = new()
+            {
+                Text = "Crear Evento",
+                Url = "/documentation/crear-evento"
+            },
+            NextPage = new()
+            {
+                Text = "Visualizar Invitación Digital",
+                Url = "/documentation/visualizar-invitacion-digital"
+            }
+        });
+    }
+}
 
 <style>
     .welcome-page {
@@ -417,3 +454,4 @@
         }
     }
 </style>
+

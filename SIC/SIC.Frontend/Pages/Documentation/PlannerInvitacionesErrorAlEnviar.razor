@@ -1,9 +1,16 @@
-@page "/documentation/planner-invitaciones-error-al-enviar"
+﻿@page "/documentation/planner-invitaciones-error-al-enviar"
+@using SIC.Frontend.Models
+@using SIC.Frontend.Services
 @layout DocumentationLayout
+@inject DocumentationState DocumentationState
 
 <PageTitle>INVITACIONES ERROR AL ENVIAR</PageTitle>
 
 <div class="welcome-page">
+
+    <h1 id="planner-invitaciones-error-al-enviar">
+        📋 INVITACIONES ERROR AL ENVIAR
+    </h1> 
 
     <div class="alert-callout">
 
@@ -13,7 +20,7 @@
                 Tomar en cuenta lo siguiente
             </h5>
             <p>
-                <strong>Importante:</strong> En algunas ocasiones, dentro del <strong>Panel de Invitados</strong>, podrás observar que alguno de los indicadores o círculos de <strong>“Plantilla enviada”</strong> permanece sin marcar.
+                <strong>Importante:</strong> En algunas ocasiones, dentro del <strong>Panel de Invitados</strong>, podrás observar que alguno de los indicadores o círculos de <strong>Plantilla enviadas</strong> permanece sin marcar.
             </p>
             <br />
             <p>
@@ -326,6 +333,44 @@
 
     </div>
 </div>
+@code {
+    protected override void OnInitialized()
+    {
+        DocumentationState.Set(new DocumentationContext
+        {
+            Breadcrumbs =
+            [
+                new() { Text = "Panel de Bienvenida", Url = "/documentation/welcome" },
+                new() { Text = "Configurar WhatsApp Business", Url = "/documentation/planner-configuracion-whtasapp" },
+                new() { Text = "Generar Plantillas Sugeridas", Url = "/documentation/generar-plantillas-sugeridas" },
+                new() { Text = "Crear Evento", Url = "/documentation/crear-evento" },
+                new() { Text = "Formulario de Invitación Invboxv", Url = "/documentation/planner-formulario-invitacion" },
+                new() { Text = "Visualizar Invitación Digital", Url = "/documentation/visualizar-invitacion-digital" },
+                new() { Text = "Subir Lista de Invitados en Excel", Url = "/documentation/subir-lista-invitados-excel" },
+                new() { Text = "Agregar Invitado Manual", Url = "/documentation/planner-agregar-invitado-manual" },
+                new() { Text = "Número de Estados Unidos", Url = "/documentation/planner-numero-estados-unidos" },
+                new() { Text = "Enviar Invitaciones Masivas", Url = "/documentation/planner-enviar-invitaciones-masivas" },
+                new() { Text = "Confirmación del Invitado", Url = "/documentation/planner-confirmacion-del-invitado" },
+                new() { Text = "Estadísticas de Confirmación", Url = "/documentation/planner-estadisticas-confirmacion" },
+                new() { Text = "Invitaciones Error al Enviar", Url = "/documentation/planner-invitaciones-error-al-enviar" }
+            ],
+            TocItems =
+            [
+                new() { Text = "INVITACIONES ERROR AL ENVIAR", Anchor = "#whatsapp-chat" }
+            ],
+            PreviousPage = new()
+            {
+                Text = "Estadistica de Confirmacion",
+                    Url = "/documentation/planner-estadisticas-confirmacion"
+            },
+            NextPage = new()
+            {
+                Text = "Seguimientos Pendientes de Confirmar",
+                    Url = "/documentation/documentacion-planner-seguimientos-a-pendientes-de-confirmar"
+            }
+        });
+    }
+}
 
 <style>
     .welcome-page {
@@ -523,3 +568,4 @@
         }
     }
 </style>
+

@@ -16,8 +16,11 @@
 
         <section class="docs-content">
 
-            <DocumentationBreadcrumb
-                Items="@DocumentationState.Context.Breadcrumbs" />
+            <div class="d-none">
+                <DocumentationBreadcrumb
+                    Items="@DocumentationState.Context.Breadcrumbs" />
+
+            </div>
 
             <div class="docs-page">
                 @Body
@@ -29,7 +32,7 @@
 
         </section>
 
-        <aside class="docs-toc">
+        <aside class="docs-toc d-none">
 
             <DocumentationToc
                 Items="@DocumentationState.Context.TocItems" />

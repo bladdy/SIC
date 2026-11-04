@@ -1,9 +1,16 @@
-@page "/documentation/planner-registro-accesos-qr"
+﻿@page "/documentation/planner-registro-accesos-qr"
+@using SIC.Frontend.Models
+@using SIC.Frontend.Services
 @layout DocumentationLayout
+@inject DocumentationState DocumentationState
 
 <PageTitle>REGISTRO DE ACCESOS QR</PageTitle>
 
 <div class="welcome-page">
+
+    <h1 id="planner-registro-accesos-qr">
+        📋 REGISTRO DE ACCESOS QR
+    </h1> 
 
     <div class="alert-callout">
 
@@ -426,6 +433,59 @@
 
     </div>
 </div>
+@code {
+    protected override void OnInitialized()
+    {
+        DocumentationState.Set(new DocumentationContext
+        {
+            Breadcrumbs =
+            [
+                new() { Text = "Panel de Bienvenida", Url = "/documentation/welcome" },
+                new() { Text = "Configurar WhatsApp Business", Url = "/documentation/planner-configuracion-whtasapp" },
+                new() { Text = "Generar Plantillas Sugeridas", Url = "/documentation/generar-plantillas-sugeridas" },
+                new() { Text = "Crear Evento", Url = "/documentation/crear-evento" },
+                new() { Text = "Formulario de Invitación Invboxv", Url = "/documentation/planner-formulario-invitacion" },
+                new() { Text = "Visualizar Invitación Digital", Url = "/documentation/visualizar-invitacion-digital" },
+                new() { Text = "Subir Lista de Invitados en Excel", Url = "/documentation/subir-lista-invitados-excel" },
+                new() { Text = "Agregar Invitado Manual", Url = "/documentation/planner-agregar-invitado-manual" },
+                new() { Text = "Número de Estados Unidos", Url = "/documentation/planner-numero-estados-unidos" },
+                new() { Text = "Enviar Invitaciones Masivas", Url = "/documentation/planner-enviar-invitaciones-masivas" },
+                new() { Text = "Confirmación del Invitado", Url = "/documentation/planner-confirmacion-del-invitado" },
+                new() { Text = "Estadísticas de Confirmación", Url = "/documentation/planner-estadisticas-confirmacion" },
+                new() { Text = "Invitaciones Error al Enviar", Url = "/documentation/planner-invitaciones-error-al-enviar" },
+                new() { Text = "Seguimientos Pendientes de Confirmar", Url = "/documentation/planner-seguimientos-pendientes" },
+                new() { Text = "Editar Confirmación Manual", Url = "/documentation/planner-editar-confirmacion-manual" },
+                new() { Text = "Enviar Mensajes Individuales Manuales", Url = "/documentation/planner-enviar-mensaje-individual-manual" },
+                new() { Text = "Eliminar un Invitado", Url = "/documentation/planner-eliminar-un-invitado" },
+                new() { Text = "Asignar Mesas", Url = "/documentation/planner-asignar-mesas" },
+                new() { Text = "Compartir Evento a Clientes", Url = "/documentation/planner-compartir-evento" },
+                new() { Text = "Compartir Asignación de Mesas", Url = "/documentation/planner-compartir-mesas" },
+                new() { Text = "Información Adicional", Url = "/documentation/planner-informacion-adicional" },
+                new() { Text = "Minuto a Minuto", Url = "/documentation/planner-minuto-a-minuto" },
+                new() { Text = "Álbum Digital", Url = "/documentation/documentacion-planner-album-digital" },
+                new() { Text = "Invitación Personalizada Otro Proveedor", Url = "/documentation/26-documentacion-planner-invitacion-personalizada-otro-proveedor" },
+                new() { Text = "Documentación Planner - Comprar Créditos", Url = "/documentation/documentacion-planner-comprar-creditos" },
+                new() { Text = "Documentación Planner - Cambiar Contraseña", Url = "/documentation/documentacion-planner-cambiar-contrasena" },
+                new() { Text = "Documentación Planner - Crear Plantilla", Url = "/documentation/documentacion-planner-crear-plantilla" },
+                new() { Text = "Registro de Accesos QR", Url = "/documentation/planner-registro-accesos-qr" }
+            ],
+            TocItems =
+            [
+                new() { Text = "Registro de Accesos QR", Anchor = "#whatsapp-chat" }
+            ],
+            PreviousPage = new()
+            {
+                Text = "Información Adiccional",
+                    Url = "/documentation/planner-informacion-adicional"
+            },
+            NextPage = new()
+            {
+                Text = "Minuto a Minuto",
+                    Url = "/documentation/planner-minuto-a-minuto"
+            }
+        });
+    }
+}
 
 <style>
     .welcome-page {
@@ -623,3 +683,4 @@
         }
     }
 </style>
+

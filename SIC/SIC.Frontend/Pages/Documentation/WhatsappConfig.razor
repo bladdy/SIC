@@ -8,6 +8,10 @@
 
 <div class="welcome-page">
 
+    <h1 id="planner-configuracion-whtasapp">
+        📋 CONFIGURAR Y VINCULAR TU WHATSAPP BUSINESS CON INVBOXV APP
+    </h1> 
+
     <div class="welcome-hero">
 
         <p class="welcome-description">
@@ -820,6 +824,31 @@
                 {
                     Text = "Panel de Bienvenida",
                     Url = "/documentation/welcome"
+                },
+            new()
+                {
+                    Text = "Dashboard",
+                    Url = "/documentation/dashboard"
+                },
+            new()
+                {
+                    Text = "Mis Eventos",
+                    Url = "/documentation/my-events"
+                },
+            new()
+                {
+                    Text = "Mis Compras",
+                    Url = "/documentation/purchases"
+                },
+            new()
+                {
+                    Text = "WhatsApp",
+                    Url = "/documentation/whatsapp"
+                },
+            new()
+                {
+                    Text = "Configurar WhatsApp Business",
+                    Url = "/documentation/planner-configuracion-whtasapp"
                 }
                 ],
 
@@ -827,20 +856,21 @@
                     [
                     new()
             {
-            Text = "Bienvenido a INVBOXV APP",
-            Anchor = "#welcome"
-            },
-            new()
-            {
-            Text = "Gracias por ser parte de INVBOXV APP",
-            Anchor = "#gracias"
+            Text = "Configurar WhatsApp Business",
+            Anchor = "#whatsapp-chat"
             }
             ],
 
+                PreviousPage = new()
+                {
+                    Text = "WhatsApp",
+                    Url = "/documentation/whatsapp"
+                },
+
                 NextPage = new()
                 {
-                    Text = "Inicio",
-                    Url = "/documentation/home"
+                    Text = "Generar Plantillas Sugeridas",
+                    Url = "/documentation/generar-plantillas-sugeridas"
                 }
             });
         }

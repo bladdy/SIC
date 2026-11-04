@@ -497,6 +497,11 @@
             [
                 new()
                 {
+                    Text = "Panel de Bienvenida",
+                    Url = "/documentation/welcome"
+                },
+                new()
+                {
                     Text = "Dashboard",
                     Url = "/documentation/dashboard"
                 }
@@ -541,10 +546,16 @@
                 }
             ],
 
+            PreviousPage = new()
+            {
+                Text = "Panel de Bienvenida",
+                Url = "/documentation/welcome"
+            },
+
             NextPage = new()
             {
                 Text = "Mis Eventos",
-                Url = "/documentation/events"
+                Url = "/documentation/my-events"
             }
         });
     }

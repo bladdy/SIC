@@ -1,9 +1,16 @@
-@page "/documentation/planner-confirmacion-del-invitado"
+﻿@page "/documentation/planner-confirmacion-del-invitado"
+@using SIC.Frontend.Models
+@using SIC.Frontend.Services
 @layout DocumentationLayout
+@inject DocumentationState DocumentationState
 
 <PageTitle>CONFIRMACIÓN DEL INVITADO</PageTitle>
 
 <div class="welcome-page">
+
+    <h1 id="planner-confirmacion-del-invitado">
+        📋 CONFIRMACIÓN DEL INVITADO
+    </h1> 
 
     <div class="alert-callout">
 
@@ -265,6 +272,42 @@
 
     </div>
 </div>
+@code {
+    protected override void OnInitialized()
+    {
+        DocumentationState.Set(new DocumentationContext
+        {
+            Breadcrumbs =
+            [
+                new() { Text = "Panel de Bienvenida", Url = "/documentation/welcome" },
+                new() { Text = "Configurar WhatsApp Business", Url = "/documentation/planner-configuracion-whtasapp" },
+                new() { Text = "Generar Plantillas Sugeridas", Url = "/documentation/generar-plantillas-sugeridas" },
+                new() { Text = "Crear Evento", Url = "/documentation/crear-evento" },
+                new() { Text = "Formulario de Invitación Invboxv", Url = "/documentation/planner-formulario-invitacion" },
+                new() { Text = "Visualizar Invitación Digital", Url = "/documentation/visualizar-invitacion-digital" },
+                new() { Text = "Subir Lista de Invitados en Excel", Url = "/documentation/subir-lista-invitados-excel" },
+                new() { Text = "Agregar Invitado Manual", Url = "/documentation/planner-agregar-invitado-manual" },
+                new() { Text = "Número de Estados Unidos", Url = "/documentation/planner-numero-estados-unidos" },
+                new() { Text = "Enviar Invitaciones Masivas", Url = "/documentation/planner-enviar-invitaciones-masivas" },
+                new() { Text = "Confirmación del Invitado", Url = "/documentation/planner-confirmacion-del-invitado" }
+            ],
+            TocItems =
+            [
+                new() { Text = "CONFIRMACIÓN DEL INVITADO", Anchor = "#whatsapp-chat" }
+            ],
+            PreviousPage = new()
+            {
+                Text = "Enviar Invitaciones Masivas",
+                    Url = "/documentation/planner-enviar-invitaciones-masivas"
+            },
+            NextPage = new()
+            {
+                Text = "Estadisticas de confirmación",
+                    Url = "/documentation/planner-estadisticas-confirmacion"
+            }
+        });
+    }
+}
 
 <style>
     .welcome-page {
@@ -462,3 +505,4 @@
         }
     }
 </style>
+

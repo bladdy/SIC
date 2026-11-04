@@ -185,6 +185,21 @@
                 [
                     new()
                     {
+                        Text = "Panel de Bienvenida",
+                        Url = "/documentation/welcome"
+                    },
+                    new()
+                    {
+                        Text = "Dashboard",
+                        Url = "/documentation/dashboard"
+                    },
+                    new()
+                    {
+                        Text = "Mis Eventos",
+                        Url = "/documentation/my-events"
+                    },
+                    new()
+                    {
                         Text = "Mis Compras",
                         Url = "/documentation/purchases"
                     }
@@ -209,10 +224,16 @@
                     }
                 ],
 
+                PreviousPage = new()
+                {
+                    Text = "Mis Eventos",
+                    Url = "/documentation/my-events"
+                },
+
                 NextPage = new()
                 {
-                    Text = "Configuración",
-                    Url = "/documentation/settings"
+                    Text = "WhatsApp",
+                    Url = "/documentation/whatsapp"
                 }
             });
     }

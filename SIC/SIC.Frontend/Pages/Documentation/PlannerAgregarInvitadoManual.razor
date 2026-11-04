@@ -1,9 +1,16 @@
-@page "/documentation/planner-agregar-invitado-manual"
+﻿@page "/documentation/planner-agregar-invitado-manual"
+@using SIC.Frontend.Models
+@using SIC.Frontend.Services
 @layout DocumentationLayout
+@inject DocumentationState DocumentationState
 
 <PageTitle>AGREGAR INVITADO MANUAL</PageTitle>
 
 <div class="welcome-page">
+
+    <h1 id="planner-agregar-invitado-manual">
+        📋 AGREGAR INVITADO MANUAL
+    </h1> 
 
     <div class="alert-callout">
 
@@ -101,12 +108,20 @@
         </p>
     </div>
 
-    <div class="alert-callout">
+    <div class="welcome-card">
+
         <div class="hero-image-container">
+
             <img src="https://invboxv.com/wp-content/uploads/2026/09/66-1024x576.jpg"
-                 alt="Columna invitado 1 INVBOXV"
+                 alt="Nombre e teléfono invitado INVBOXV"
                  class="hero-image" />
+
         </div>
+
+    </div>
+
+    <div class="alert-callout">
+
         <div>
 
             <h5>
@@ -189,6 +204,43 @@
 
     </div>
 </div>
+@code {
+    protected override void OnInitialized()
+    {
+        DocumentationState.Set(new DocumentationContext
+        {
+            Breadcrumbs =
+            [
+                new() { Text = "Panel de Bienvenida", Url = "/documentation/welcome" },
+                new() { Text = "Dashboard", Url = "/documentation/dashboard" },
+                new() { Text = "Mis Eventos", Url = "/documentation/my-events" },
+                new() { Text = "Mis Compras", Url = "/documentation/purchases" },
+                new() { Text = "WhatsApp", Url = "/documentation/whatsapp" },
+                new() { Text = "Configurar WhatsApp Business", Url = "/documentation/planner-configuracion-whtasapp" },
+                new() { Text = "Generar Plantillas Sugeridas", Url = "/documentation/generar-plantillas-sugeridas" },
+                new() { Text = "Asignar Mesas", Url = "/documentation/planner-asignar-mesas" },
+                new() { Text = "Documentación Planner - Comprar Créditos", Url = "/documentation/documentacion-planner-comprar-creditos" },
+                new() { Text = "Documentación Planner - Cambiar Contraseña", Url = "/documentation/documentacion-planner-cambiar-contrasena" },
+                new() { Text = "Compartir Evento a Clientes", Url = "/documentation/planner-compartir-evento" },
+                new() { Text = "Agregar Invitado Manual", Url = "/documentation/planner-agregar-invitado-manual" }
+            ],
+            TocItems =
+            [
+                new() { Text = "AGREGAR INVITADO MANUAL", Anchor = "#whatsapp-chat" }
+            ],
+            PreviousPage = new()
+            {
+                Text = "Compartir Evento a Clientes",
+                Url = "/documentation/planner-compartir-evento"
+            },
+            NextPage = new()
+            {
+                    Text = "Numeros de Estados Unidos",
+                Url = "/documentation/planner-numero-estados-unidos"
+            }
+        });
+    }
+}
 
 <style>
     .welcome-page {
@@ -386,3 +438,4 @@
         }
     }
 </style>
+
