@@ -50,6 +50,7 @@ public class DataContext : IdentityDbContext<User>
     public DbSet<RequirementImageOption> RequirementImageOptions { get; set; }
     public DbSet<EventForm> EventForms { get; set; }
     public DbSet<EventFormResponse> EventFormResponses { get; set; }
+    public DbSet<PdfFile> PdfFiles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -62,6 +63,7 @@ public class DataContext : IdentityDbContext<User>
         modelBuilder.Entity<InvitationEntry>().HasIndex(x => x.Code).IsUnique();
         modelBuilder.Entity<MinuteByMinute>().HasIndex(x => x.EventId).IsUnique();
         modelBuilder.Entity<WhatsAppTemplate>().HasIndex(x => x.UsuarioId);
+        modelBuilder.Entity<PdfFile>().HasIndex(x => x.UserId);
 
         DisableCascadingDelete(modelBuilder);
 

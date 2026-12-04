@@ -167,6 +167,9 @@ builder.Services.AddScoped<IRequirementImageOptionsUnitOfWork, RequirementImageO
 builder.Services.AddScoped<IEventFormsRepository, EventFormsRepository>();
 builder.Services.AddScoped<IEventFormsUnitOfWork, EventFormsUnitOfWork>();
 
+builder.Services.AddScoped<IPdfFileRepository, PdfFileRepository>();
+builder.Services.AddScoped<IPdfFileUnitOfWork, PdfFileUnitOfWork>();
+
 builder.Services.AddIdentity<User, IdentityRole>(options =>
 {
     options.User.RequireUniqueEmail = true;
