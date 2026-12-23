@@ -39,6 +39,10 @@ public partial class InvitationsEntriesIndex
     private string SearchFilter = string.Empty;
     private List<Invitation>? SearchResults;
 
+    private bool IsTablesModalVisible = false;
+    private bool IsLoadingTables = false;
+    private List<TablesEvents>? Tables;
+
     protected override async Task OnInitializedAsync()
     {
         RecordsNumber ??= 15;
@@ -347,5 +351,65 @@ public partial class InvitationsEntriesIndex
         StateHasChanged();
         await LoadInvitation(invitation.Code ?? string.Empty);
         StateHasChanged();
+    }
+
+    private async Task OpenTablesModal()
+    {
+        IsTablesModalVisible = true;
+        await LoadTablesAsync();
+    }
+
+    private void CloseTablesModal()
+    {
+        IsTablesModalVisible = false;
+    }
+
+    private async Task LoadTablesAsync()
+    {
+        IsLoadingTables = true;
+        try
+        {
+            var result = await Repository.GetAsync<List<TablesEvents>>($"api/Tables/tablesbycode/{Code}");
+            if (result.Error)
+            {
+                var message = await result.GetErrorMessageAsync();
+                await SweetAlertService.FireAsync("Error", message, SweetAlertIcon.Error);
+                Tables = new List<TablesEvents>();
+                return;
+            }
+
+            Tables = result.Response ?? new List<TablesEvents>();
+        }
+        finally
+        {
+            IsLoadingTables = false;
+        }
+    }
+
+    private static int GetTablePercent(TablesEvents table)
+    {
+        return table.Seats > 0 ? (int)((double)table.OccupiedSeats / table.Seats * 100) : 0;
+    }
+
+    private static string GetTableStatusClass(TablesEvents table)
+    {
+        if (table.Seats == 0) return "bg-secondary";
+        if (table.OccupiedSeats == 0) return "bg-secondary";
+        double percentage = (double)table.OccupiedSeats / table.Seats;
+        if (percentage > 1.0) return "bg-danger";
+        if (percentage >= 1.0) return "bg-success";
+        if (percentage >= 0.8) return "bg-warning text-dark";
+        return "bg-info text-dark";
+    }
+
+    private static string GetTableStatusLabel(TablesEvents table)
+    {
+        if (table.Seats == 0) return "Sin lugares";
+        if (table.OccupiedSeats == 0) return "Vacia";
+        double percentage = (double)table.OccupiedSeats / table.Seats;
+        if (percentage > 1.0) return "Sobre capacidad";
+        if (percentage >= 1.0) return "Llena";
+        if (percentage >= 0.8) return "Casi llena";
+        return "Disponible";
     }
 }

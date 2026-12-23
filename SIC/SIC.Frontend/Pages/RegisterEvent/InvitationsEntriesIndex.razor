@@ -13,6 +13,9 @@
     <button class="btn btn-primary" @onclick="OpenSearchModal">
         <i class="bi bi-search"></i> Buscar Invitado
     </button>
+    <button class="btn btn-primary" @onclick="OpenTablesModal">
+        <i class="bi bi-table"></i> Mesas
+    </button>
     <button class="btn btn-primary" @onclick="GeneratePdfAsync" disabled="@isGeneratingPdf">
         @if (isGeneratingPdf)
         {
@@ -559,6 +562,70 @@ else
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary btn-sm" @onclick="CloseSearchModal">
                         Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (IsTablesModalVisible)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-table me-2"></i>Mesas del Evento
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" @onclick="CloseTablesModal"></button>
+                </div>
+                <div class="modal-body">
+                    @if (IsLoadingTables)
+                    {
+                        <div class="text-center py-4 text-muted">Cargando mesas...</div>
+                    }
+                    else if (Tables is null || !Tables.Any())
+                    {
+                        <p class="text-muted text-center py-4">No hay mesas registradas.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table sic-table mb-0">
+                                <thead>
+                                    <tr class="text-center">
+                                        <th class="text-start">Mesa</th>
+                                        <th>Ocupados</th>
+                                        <th>Lugares</th>
+                                        <th>%</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var mesa in Tables)
+                                    {
+                                        var percent = GetTablePercent(mesa);
+                                        <tr class="border-top text-center">
+                                            <td class="text-start">@mesa.Name</td>
+                                            <td>@mesa.OccupiedSeats</td>
+                                            <td>@mesa.Seats</td>
+                                            <td>@percent%</td>
+                                            <td>
+                                                <span class="badge @GetTableStatusClass(mesa)">
+                                                    @GetTableStatusLabel(mesa)
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" @onclick="CloseTablesModal">
+                        Cerrar
                     </button>
                 </div>
             </div>

@@ -1,0 +1,147 @@
+﻿@page "/hostess"
+<h3>Hostess</h3>
+
+<PageTitle>Hostess</PageTitle>
+<PageHeader Icon="bi-images"
+            Title="Eventos"
+            Subtitle="Hostess">
+    <VolverButton />
+
+</PageHeader>
+
+<div class="d-flex gap-2 mb-3">
+    <div class="sic-search">
+        <i class="bi bi-search sic-search-icon"></i>
+        <input type="text" class="form-control" placeholder="Buscar Evento..." @bind="Filter" />
+    </div>
+    <div class="sic-toolbar-actions">
+        <InputDate class="form-control d-none" @bind-Value="DateSelectd" style="width:150px;" />
+        <InputSelect class="form-select d-none" @bind-Value="SelectedEventType" style="width:300px;">
+            <option value="">-- Selecciona un tipo de Evento --</option>
+            @if (EventTypes != null)
+            {
+                @foreach (var type in EventTypes)
+                {
+                    <option value="@type.Id">@type.Name</option>
+                }
+            }
+        </InputSelect>
+        <InputSelect class="form-select d-none" @bind-Value="OrderBy" style="width:200px;">
+            <option value="">-- Ordenar por --</option>
+            <option value="FechaAsc">Fecha Ascendente </option>
+            <option value="FechaDesc">Fecha Descendente</option>
+            <option value="Nombre">Nombre Alfabético</option>
+            <option value="Evento">Tipo de Evento</option>
+            <option value="Estado">Estado</option>
+        </InputSelect>
+        <button type="button" class="btn btn-primary" @onclick="ApplyFilterAsync">
+            <i class="bi bi-search"></i>
+        </button>
+        <button type="button" class="btn btn-primary" @onclick="CleanFilterAsync">
+            <i class="bi bi-x-circle" />
+        </button>
+    </div>
+</div>
+
+<!-- Tabla principal -->
+<GenericList MyList="Events">
+    <Body>
+        <div class="table-responsive d-none d-md-block">
+            <table class="table sic-table mb-0">
+                <thead>
+                    <tr class="text-center">
+                        <th class="text-start">Detalle del Evento</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Events != null && Events.Any())
+                    {
+                        @foreach (var even in Events)
+                        {
+                            <tr>
+                                <td style="white-space: normal; vertical-align: top;">
+                                    <div class="container-fluid">
+                                        <div class="row g-3 small text-secondary">
+                                            <div class="col-12 col-md-4 d-flex flex-column">
+                                                <div class="mb-2">
+                                                    <strong>Código:</strong>
+                                                    <a class="text-decoration-none sic-text-primary">@even.Code</a>
+                                                </div>
+                                                <div><strong>Tipo:</strong> @even.EventType!.Name</div>
+                                                <div><strong>@even.User!.UserType.GetDescription():</strong> @even.User!.FullName</div>
+                                            </div>
+                                            <div class="col-12 col-md-4">
+                                                <div class="fw-bold fs-6 text-dark mb-1">@even.Name</div>
+                                                @if (!string.IsNullOrWhiteSpace(even.SubTitle))
+                                                {
+                                                    <div class="text-muted small mb-2">@even.SubTitle</div>
+                                                }
+                                            </div>
+                                            <div class="col-12 col-md-4 d-flex flex-row flex-wrap align-items-center gap-1">
+                                                <a href="/events/register-event/invitations-entries/@even.Code" class="btn btn-custom w-100">Registrar Invitados</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge sic-badge @(even.Status == Status.Active ? "sic-badge-success" : even.Status == Status.Cancelled ? "sic-badge-danger" : "sic-badge-gray")">
+                                        @even.Status.GetDescription()
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="fw-semibold text-dark">@even.Date.ToString("dd/MM/yyyy")</div>
+                                </td>
+                                
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="4" class="text-center text-muted py-4">No hay eventos registrados.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-block d-md-none sic-mobile-card">
+            @if (Events != null && Events.Any())
+            {
+                @foreach (var even in Events)
+                {
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h5 class="card-title fw-bold mb-0">@even.Name</h5>
+                                <span class="sic-badge @(even.Status == Status.Active ? "sic-badge-success" : even.Status == Status.Cancelled ? "sic-badge-danger" : "sic-badge-gray")">
+                                    @even.Status.GetDescription()
+                                </span>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(even.SubTitle))
+                            {
+                                <p class="card-subtitle text-muted small mb-2">@even.SubTitle</p>
+                            }
+                            <p class="mb-1"><strong>@even.User!.UserType.GetDescription():</strong> @even.User!.FullName</p>
+                            <p class="mb-1"><strong>Código:</strong> @even.Code</p>
+                            <p class="mb-1"><strong>Tipo:</strong> @even.EventType!.Name</p>
+                            <p class="mb-2"><strong>Fecha:</strong> @even.Date.ToString("dd/MM/yyyy")</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="/events/register-event/invitations-entries/@even.Code" class="btn btn-custom w-100">Registrar Invitados</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-center text-muted py-4">No hay eventos registrados.</p>
+            }
+        </div>
+
+    </Body>
+</GenericList>
+
+<!-- Paginación -->
+<div class="d-flex justify-content-center my-3">
+    <Pagination CurrentPage="currentPage" TotalPages="totalPages" SelectedPage="SelectedPageAsync" />
+</div>
